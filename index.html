@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Remote Jam — WebRTC Video Conferencing</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== LOBBY SCREEN ===================== -->
+  <section id="lobby" class="screen">
+    <div class="lobby-card">
+      <div class="brand">
+        <span class="brand-mark">●</span>
+        <h1>Remote Jam</h1>
+      </div>
+      <p class="tagline">Plug in from anywhere. Play in sync.</p>
+
+      <form id="join-form">
+        <label for="name-input">Your name</label>
+        <input id="name-input" type="text" placeholder="e.g. Nav on guitar" maxlength="40" required />
+
+        <label for="room-input">Room code</label>
+        <input id="room-input" type="text" placeholder="e.g. jam-session-01" maxlength="40" required />
+
+        <div class="lobby-actions">
+          <button type="submit" class="btn btn-primary">Enter Jam Room</button>
+          <button type="button" id="random-room-btn" class="btn btn-ghost">Generate room code</button>
+        </div>
+      </form>
+
+      <div class="device-check">
+        <span id="device-status" class="status-dot status-pending"></span>
+        <span id="device-status-text">Camera &amp; microphone not checked yet</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CALL SCREEN ===================== -->
+  <section id="call" class="screen hidden">
+    <header class="call-header">
+      <div class="room-info">
+        <span class="brand-mark small">●</span>
+        <strong id="room-label">room</strong>
+        <span id="participant-count" class="pill">1 in room</span>
+      </div>
+      <button id="leave-btn" class="btn btn-danger">Leave</button>
+    </header>
+
+    <main class="call-body">
+      <div id="video-grid" class="video-grid">
+        <!-- local + remote video tiles injected here -->
+      </div>
+
+      <aside id="chat-panel" class="chat-panel">
+        <div class="chat-header">
+          <span>Chat</span>
+          <button id="close-chat-btn" class="icon-btn" aria-label="Close chat">✕</button>
+        </div>
+        <div id="chat-log" class="chat-log"></div>
+        <form id="chat-form" class="chat-form">
+          <input id="chat-input" type="text" placeholder="Say something to the room…" autocomplete="off" maxlength="1000" />
+          <button type="submit" class="btn btn-primary btn-small">Send</button>
+        </form>
+      </aside>
+    </main>
+
+    <footer class="controls">
+      <button id="mic-btn" class="control-btn" aria-pressed="false" title="Mute / unmute microphone">
+        <span class="control-icon" id="mic-icon">🎙️</span>
+        <span class="control-label">Mute</span>
+      </button>
+      <button id="cam-btn" class="control-btn" aria-pressed="false" title="Turn camera on / off">
+        <span class="control-icon" id="cam-icon">📷</span>
+        <span class="control-label">Camera</span>
+      </button>
+      <button id="chat-toggle-btn" class="control-btn" title="Toggle chat panel">
+        <span class="control-icon">💬</span>
+        <span class="control-label">Chat</span>
+      </button>
+      <button id="screenshare-btn" class="control-btn" title="Share your screen">
+        <span class="control-icon">🖥️</span>
+        <span class="control-label">Share</span>
+      </button>
+    </footer>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
